@@ -31,4 +31,5 @@ The Python script will fail if it ArcGIS Pro does not have a valid session on th
 
 ### Supporting files and folders
 ArcGIS Pro requires that everything be in a project. The project that hosts the files used by this script is located at D:\projects\gisdata\awdb-retrieve\projects\awdb. This project contains a map for each data layer that is published as a feature service.
+
 There is a file geodatabase located at D:\projects\gisdata\awdb-retrieve\projects\awdb\awdb.gdb that contains a feature class for each map that is published as a feature service. These feature classes are not archived and are updated each time the script runs. Note that a feature class cannot be published to ArcGIS online if it is hosted in an SDE database. The attribute table does not get published. Also it is not recommended to use a shapefile for the data as shapefiles have limitations on the length of column names.
