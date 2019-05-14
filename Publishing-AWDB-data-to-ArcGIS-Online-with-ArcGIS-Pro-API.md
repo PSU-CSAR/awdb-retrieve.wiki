@@ -26,6 +26,10 @@ Use Windows task scheduler with these settings:
     * "Run whether user is logged on or not"
     * Check that "Configure for" is set to your machine's OS version. Basins example: Windows Server 2012 R2
 
+### Current schedule
+* AWDB Retrieve runs at 3:00am every Monday. This script updates the ArcGIS services hosted on basins
+* AWDB Retrieve 3 runs at 10:00pm every Tuesday. This script updates feature services hosted on ArcGIS Online
+
 ### ArcGIS Pro Licensing
 The Python script will fail if it ArcGIS Pro does not have a valid session on the machine where the script is running. The error message is: RuntimeError: Not signed into Portal. To avoid this error, ArcGIS Pro needs to be authorized to work offline. Note that when this option is enabled, the user login associated with that license can only be used on that one machine. [More information](https://gis.stackexchange.com/questions/238985/avoiding-arcgisscripting-runtimeerror-not-signed-into-portal-from-arcpy-with-ar) about this error. See the PSU ArcGIS Online administrator for any licensing issues.
 
