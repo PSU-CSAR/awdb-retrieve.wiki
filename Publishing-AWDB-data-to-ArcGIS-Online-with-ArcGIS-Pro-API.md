@@ -7,8 +7,20 @@ There are two files in the C:\Program Files\ArcGIS\Pro\bin\Python\Scripts direct
 
 If you need to add custom packages, you can also add them by adding a line to  C:\Users\lbross\AppData\Local\ESRI\conda\envs\arcgispro-py3-awdb\Lib\site-packages\ArcGISPro.pth. I did not have to do this.
 
+### Running the script
 To test the script locally using Windows Powershell:
 1. Navigate to C:\Program Files\ArcGIS\Pro\bin\Python\Scripts
 2. .\propy_awdb.bat "D:\projects\gisdata\awdb-retrieve\get_AWDB_stations_3.py" where the second argument is the full path to the script.
 
 To verify that the script has run/is running successfully, check the logs at D:\projects\gisdata\awdb-retrieve\log. The logs that end in _3 are for the ArcGIS Online script. Those without that suffix are the original scripts that update the web services on basins.
+
+### Scheduling the script
+Use Windows task scheduler with these settings:
+1."Properties" > "Actions" > "Edit"
+  * Enter ONLY the directory (no quotes) in the 'Start in' text box. Example: C:\Program Files\ArcGIS\Pro\bin\Python\Scripts
+  * Enter ONLY the executable name (no quotes) preceded with ".\" in the 'Program/Script' text box. Example: .\propy_awdb.bat
+
+2. "Properties" > "General"
+  * "Run with highest privileges"
+  * "Run whether user is logged on or not"
+  * Check that "Configure for" is set to your machine's OS version. Basins example: Windows Server 2012 R2
