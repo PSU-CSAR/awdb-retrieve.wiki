@@ -10,7 +10,8 @@ If you need to add custom packages, you can also add them by adding a line to  C
 ### Running the script
 To test the script locally using Windows Powershell:
 1. Navigate to C:\Program Files\ArcGIS\Pro\bin\Python\Scripts
-2. .\propy_awdb.bat "D:\projects\gisdata\awdb-retrieve\get_AWDB_stations_3.py" where the second argument is the full path to the script.
+2. .\propy_awdb.bat "D:\projects\gisdata\awdb-retrieve\get_AWDB_stations_3.py" where the second argument is the full path to the script
+.
 
 To verify that the script has run/is running successfully, check the logs at D:\projects\gisdata\awdb-retrieve\log. The logs that end in _3 are for the ArcGIS Online script. Those without that suffix are the original scripts that update the web services on basins.
 
@@ -19,7 +20,7 @@ Use Windows task scheduler with these settings:
 1. "Properties" > "Actions" > "Edit"
     * Enter ONLY the directory (no quotes) in the 'Start in' text box. Example: C:\Program Files\ArcGIS\Pro\bin\Python\Scripts
     * Enter ONLY the executable name (no quotes) preceded with ".\" in the 'Program/Script' text box. Example: .\propy_awdb.bat
-
+    * Enter the full path to the script (including quotes) in the 'Add Arguments' text box. Example: "D:\projects\gisdata\awdb-retrieve\get_AWDB_stations_3.py"
 2. "Properties" > "General"
     * "Run with highest privileges"
     * "Run whether user is logged on or not"
@@ -27,3 +28,7 @@ Use Windows task scheduler with these settings:
 
 ### ArcGIS Pro Licensing
 The Python script will fail if it ArcGIS Pro does not have a valid session on the machine where the script is running. The error message is: RuntimeError: Not signed into Portal. To avoid this error, ArcGIS Pro needs to be authorized to work offline. Note that when this option is enabled, the user login associated with that license can only be used on that one machine. [More information](https://gis.stackexchange.com/questions/238985/avoiding-arcgisscripting-runtimeerror-not-signed-into-portal-from-arcpy-with-ar) about this error. See the PSU ArcGIS Online administrator for any licensing issues.
+
+### Supporting files and folders
+ArcGIS Pro requires that everything be in a project. The project that hosts the files used by this script is located at D:\projects\gisdata\awdb-retrieve\projects\awdb. This project contains a map for each data layer that is published as a feature service.
+There is a file geodatabase located at D:\projects\gisdata\awdb-retrieve\projects\awdb\awdb.gdb that contains a feature class for each map that is published as a feature service. These feature classes are not archived and are updated each time the script runs. Note that a feature class cannot be published to ArcGIS online if it is hosted in an SDE database. The attribute table does not get published. Also it is not recommended to use a shapefile for the data as shapefiles have limitations on the length of column names.
