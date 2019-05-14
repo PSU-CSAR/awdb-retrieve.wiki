@@ -16,11 +16,14 @@ To verify that the script has run/is running successfully, check the logs at D:\
 
 ### Scheduling the script
 Use Windows task scheduler with these settings:
-1."Properties" > "Actions" > "Edit"
-  * Enter ONLY the directory (no quotes) in the 'Start in' text box. Example: C:\Program Files\ArcGIS\Pro\bin\Python\Scripts
-  * Enter ONLY the executable name (no quotes) preceded with ".\" in the 'Program/Script' text box. Example: .\propy_awdb.bat
+1. "Properties" > "Actions" > "Edit"
+    * Enter ONLY the directory (no quotes) in the 'Start in' text box. Example: C:\Program Files\ArcGIS\Pro\bin\Python\Scripts
+    * Enter ONLY the executable name (no quotes) preceded with ".\" in the 'Program/Script' text box. Example: .\propy_awdb.bat
 
 2. "Properties" > "General"
-  * "Run with highest privileges"
-  * "Run whether user is logged on or not"
-  * Check that "Configure for" is set to your machine's OS version. Basins example: Windows Server 2012 R2
+    * "Run with highest privileges"
+    * "Run whether user is logged on or not"
+    * Check that "Configure for" is set to your machine's OS version. Basins example: Windows Server 2012 R2
+
+### ArcGIS Pro Licensing
+The Python script will fail if it ArcGIS Pro does not have a valid session on the machine where the script is running. The error message is: RuntimeError: Not signed into Portal. To avoid this error, ArcGIS Pro needs to be authorized to work offline. Note that when this option is enabled, the user login associated with that license can only be used on that one machine. [More information](https://gis.stackexchange.com/questions/238985/avoiding-arcgisscripting-runtimeerror-not-signed-into-portal-from-arcpy-with-ar). 
