@@ -20,3 +20,7 @@ After kicking off the weekly update from Task Manager, the script appeared to ge
 
 
 `Failed to make copies for inactive and active.`
+* Tried to delete active_stations_SNTL using both ArcGIS Pro and ArcMap but could not
+* Tried to rename .gdb file through Windows but could not because file was locked
+* Tried to delete .lck file in .gdb through Windows but could not. Windows said that Python had locked the file
+* Downloaded procexp.exe (Process Explorer) from Microsoft to examine and locate the offending Python process. Determined process based on start time and killed it. This released the file locks and allowed the script to complete succesfully
