@@ -1,4 +1,4 @@
-After kicking off the weekly update from Task Manager, the script appeared to get "stuck" updating the first service. Stopped the script from Task Manager and tried to run in manually.
+After kicking off the weekly update from Task Manager, the script appeared to get "stuck" updating the first service. Stopped the script from Task Manager and tried to run it manually.
 * The script appeared to run successfully but the summary log had this warning message: 0 web services FAILED
 * Tried running the script manually from Python and got this error message:
 `ERROR 000258: Output D:\projects\gisdata\awdb-retrieve\data\awdb-stations.gdb\active_stations_SNTL already exists`
