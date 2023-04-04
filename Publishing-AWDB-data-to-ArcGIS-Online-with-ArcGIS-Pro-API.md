@@ -31,7 +31,9 @@ Use Windows task scheduler with these settings:
 * AWDB Retrieve 3 runs at 10:00pm every Tuesday. This script updates feature services hosted on ArcGIS Online
 
 ### ArcGIS Pro Licensing
-The Python script will fail if it ArcGIS Pro does not have a valid session on the machine where the script is running. The error message is: RuntimeError: Not signed into Portal. To avoid this error, ArcGIS Pro needs to be authorized to work offline. Note that when this option is enabled, the user login associated with that license can only be used on that one machine. [More information](https://gis.stackexchange.com/questions/238985/avoiding-arcgisscripting-runtimeerror-not-signed-into-portal-from-arcpy-with-ar) about this error. See the PSU ArcGIS Online administrator for any licensing issues.
+The Python script will fail if it ArcGIS Pro does not have a valid session on the machine where the script is running. The error message is: RuntimeError: Not signed into Portal. To avoid this error, ArcGIS Pro needs to be authorized to work offline. Note that when this option is enabled, the user login associated with that license can only be used on that one machine. [More information](https://gis.stackexchange.com/questions/238985/avoiding-arcgisscripting-runtimeerror-not-signed-into-portal-from-arcpy-with-ar) about this error. 
+
+When running the script through Powershell, usually when testing, Powershell needs to run under the same named user as ArcGIS Pro. Running Powershell as an Administrator will NOT work. See the PSU ArcGIS Online administrator for any licensing issues.
 
 ### Supporting files and folders
 ArcGIS Pro requires that everything be in a project. The project that hosts the files used by this script is located at D:\projects\gisdata\awdb-retrieve\projects\awdb. This project contains a map for each data layer that is published as a feature service.
